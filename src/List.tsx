@@ -14,8 +14,7 @@ export default function List({ children }: ListProps) {
                 border: "1px solid #ddd",
                 borderRadius: 8,
                 overflow: "hidden",
-            }}
-        >
+            }}>
             {children}
         </ul>
     )

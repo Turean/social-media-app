@@ -14,8 +14,7 @@ export default function Item({ item, remove }: ItemProps) {
                 display: "flex",
                 flexDirection: "row",
                 justifyContent: "space-between",
-            }}
-        >
+            }}>
             <span>
                 {item.content} -<b>{item.name}</b>
             </span>
