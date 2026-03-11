@@ -1,10 +1,13 @@
-import { useRef } from "react"
+import { useContext, useRef } from "react"
+import { AppContext } from "./ThemedApp"
 
 type FormProps = {
     add: (content: string, name: string) => void
 }
 
 export default function Form({ add }: FormProps) {
+    const { mode } = useContext(AppContext)
+
     const contentRef = useRef<HTMLInputElement>(null)
     const nameRef = useRef<HTMLInputElement>(null)
 
@@ -28,11 +31,21 @@ export default function Form({ add }: FormProps) {
                 padding: 10,
                 borderRadius: 8,
                 marginBottom: 20,
-                background: "#def",
+                background: mode === "dark" ? "#555" : "#def",
             }}>
-            <input ref={contentRef} type="text" placeholder="Content" style={{ padding: 5 }} />
+            <input
+                ref={contentRef}
+                type="text"
+                placeholder="Content"
+                style={{ padding: 5 }}
+            />
 
-            <input ref={nameRef} type="text" placeholder="Name" style={{ padding: 5 }} />
+            <input
+                ref={nameRef}
+                type="text"
+                placeholder="Name"
+                style={{ padding: 5 }}
+            />
 
             <button
                 type="submit"
